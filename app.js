@@ -299,11 +299,34 @@
       </div>`;
   }
 
+  function getExternalUrlsForQuery(query) {
+    const q = query.trim();
+    return {
+      bethel: `https://www.google.com/search?q=${encodeURIComponent(`site:catalog.bethelmusic.com "${q}"`)}`,
+      ccli: `https://songselect.ccli.com/search/results?Search=${encodeURIComponent(q)}`,
+      praise: `https://www.praisecharts.com/songs/search?q=${encodeURIComponent(q)}`,
+      lyrics: `https://www.google.com/search?q=${encodeURIComponent(`"${q}" worship chorus lyrics`)}`
+    };
+  }
+
+  function getSongLookupUrls(song) {
+    const cleanArtist = (song.artist || "").split("(")[0].split("OR")[0].trim();
+    const lyricsQuery = `"${song.title}" ${cleanArtist} chorus lyrics`.trim();
+    return {
+      lyrics: `https://www.google.com/search?q=${encodeURIComponent(lyricsQuery)}`,
+      ccli: song.ccli
+        ? `https://songselect.ccli.com/Songs/${encodeURIComponent(song.ccli)}`
+        : `https://songselect.ccli.com/search/results?Search=${encodeURIComponent(song.title)}`,
+      bethel: `https://www.google.com/search?q=${encodeURIComponent(`site:catalog.bethelmusic.com "${song.title}"`)}`
+    };
+  }
+
   function renderDetailPanel(song) {
     const flagged = isFlagged(song);
     const labelText = song.category === "confirmed"
       ? (flagged ? "Flagged: Suggest changing to Non-Bethel" : "Suggest edit: Mark as Not Bethel")
       : (flagged ? "Flagged: Suggest changing to Bethel" : "Suggest edit: Mark as Bethel");
+    const urls = getSongLookupUrls(song);
 
     return `
       <div class="detail-grid">
@@ -313,9 +336,14 @@
           <p style="margin-top:6px"><strong>Other publishers / breakdown:</strong> ${escapeHtml(song.otherPublishers || "—")}</p>
         </div>
         <div class="detail-box">
-          <h4>Notes &amp; Reference</h4>
+          <h4>Notes &amp; Official Lookups</h4>
           <p>${escapeHtml(song.notes || "—")}</p>
           ${song.ccli ? `<p style="margin-top:6px"><strong>CCLI #:</strong> <code>${escapeHtml(song.ccli)}</code></p>` : ""}
+          <div class="lyrics-links-row">
+            <a class="btn btn-sm btn-secondary" href="${urls.lyrics}" target="_blank" rel="noopener noreferrer">View Chorus Lyrics</a>
+            <a class="btn btn-sm btn-secondary" href="${urls.ccli}" target="_blank" rel="noopener noreferrer">${song.ccli ? `CCLI #${escapeHtml(song.ccli)}` : "CCLI SongSelect"}</a>
+            ${song.category === "confirmed" ? `<a class="btn btn-sm btn-secondary" href="${urls.bethel}" target="_blank" rel="noopener noreferrer">Bethel Catalog</a>` : ""}
+          </div>
         </div>
       </div>
       <div class="decision-bar">
@@ -327,10 +355,42 @@
       </div>`;
   }
 
+  function updateExternalLookupUI(filteredCount) {
+    const q = state.search.trim();
+    const bar = document.getElementById("externalLookupBar");
+    const emptyExt = document.getElementById("emptyExternalActions");
+
+    if (!q) {
+      bar.style.display = "none";
+      emptyExt.style.display = "none";
+      return;
+    }
+
+    const urls = getExternalUrlsForQuery(q);
+
+    if (filteredCount > 0) {
+      bar.style.display = "flex";
+      emptyExt.style.display = "none";
+      document.getElementById("extQueryText").textContent = q;
+      document.getElementById("extBethelLink").href = urls.bethel;
+      document.getElementById("extCcliLink").href = urls.ccli;
+      document.getElementById("extPraiseLink").href = urls.praise;
+      document.getElementById("extLyricsLink").href = urls.lyrics;
+    } else {
+      bar.style.display = "none";
+      emptyExt.style.display = "block";
+      document.getElementById("emptyQueryText").textContent = q;
+      document.getElementById("emptyBethelLink").href = urls.bethel;
+      document.getElementById("emptyCcliLink").href = urls.ccli;
+      document.getElementById("emptyPraiseLink").href = urls.praise;
+    }
+  }
+
   function renderResults() {
     const filtered = getFilteredSongs();
     const total = window.AUDIT_SONGS.length;
     document.getElementById("resultsInfo").textContent = `Showing ${filtered.length} of ${total} songs`;
+    updateExternalLookupUI(filtered.length);
 
     const tableWrap = document.getElementById("tableWrap");
     const cardsWrap = document.getElementById("cardsWrap");
@@ -355,6 +415,7 @@
         const isExpanded = state.expandedIds.has(song.id);
         const flagged = isFlagged(song);
         const flagType = state.flagged[song.id];
+        const urls = getSongLookupUrls(song);
         const ccliHtml = song.ccli ? `<span class="ccli-tag">#${escapeHtml(song.ccli)}</span>` : "";
         const checkTip = song.category === "confirmed"
           ? (flagged ? "Flagged as Not Bethel — click to undo" : "Check to suggest marking as NOT Bethel")
@@ -385,9 +446,12 @@
             <td class="num">${song.bwpPct > 0 ? `<span class="pct-bwp">${fmtPct(song.bwpPct, song.pctStatus)}</span>` : `<span class="pct-muted">${fmtPct(song.bwpPct, song.pctStatus)}</span>`}</td>
             <td class="num">${song.directPct > 0 ? `<span class="pct-strong">${fmtPct(song.directPct, song.pctStatus)}</span>` : `<span class="pct-muted">${fmtPct(song.directPct, song.pctStatus)}</span>`}</td>
             <td>
-              <button class="btn btn-sm btn-ghost" data-toggle-id="${song.id}">
-                ${isExpanded ? "Hide" : "Info"}
-              </button>
+              <div class="row-actions">
+                <a class="btn btn-sm btn-ghost" href="${urls.lyrics}" target="_blank" rel="noopener noreferrer" title="Look up chorus lyrics for ${escapeHtml(song.title)}">Lyrics</a>
+                <button class="btn btn-sm btn-ghost" data-toggle-id="${song.id}">
+                  ${isExpanded ? "Hide" : "Info"}
+                </button>
+              </div>
             </td>
           </tr>`);
 
@@ -403,6 +467,7 @@
       cardsWrap.innerHTML = filtered
         .map((song) => {
           const flagged = isFlagged(song);
+          const urls = getSongLookupUrls(song);
           const checkLabel = song.category === "confirmed"
             ? (flagged ? "Flagged: Not Bethel" : "Suggest: Not Bethel")
             : (flagged ? "Flagged: Is Bethel" : "Suggest: Is Bethel");
@@ -429,6 +494,8 @@
                   <input type="checkbox" data-flag-id="${song.id}" ${flagged ? "checked" : ""} />
                   <span>${checkLabel}</span>
                 </label>
+                <a class="btn btn-sm btn-secondary" href="${urls.lyrics}" target="_blank" rel="noopener noreferrer">View Lyrics</a>
+                <a class="btn btn-sm btn-ghost" href="${urls.ccli}" target="_blank" rel="noopener noreferrer">${song.ccli ? `CCLI #${escapeHtml(song.ccli)}` : "CCLI"}</a>
               </div>
             </article>`;
         })
@@ -724,13 +791,28 @@
         return;
       }
       const row = e.target.closest("tr.song-row");
-      if (row && !e.target.closest("button")) {
+      if (row && !e.target.closest("button") && !e.target.closest("a")) {
         const id = row.dataset.rowId;
         if (state.expandedIds.has(id)) state.expandedIds.delete(id);
         else state.expandedIds.add(id);
         renderResults();
       }
     });
+
+    function requestAddCurrentSearch() {
+      const q = state.search.trim();
+      const noteEl = document.getElementById("senderNote");
+      if (q) {
+        const line = `Please check and add song: "${q}"`;
+        if (!noteEl.value.includes(q)) {
+          noteEl.value = noteEl.value.trim() ? `${noteEl.value.trim()}\n${line}` : line;
+        }
+      }
+      openEditsModal();
+    }
+
+    document.getElementById("btnRequestAddSong").addEventListener("click", requestAddCurrentSearch);
+    document.getElementById("btnEmptyRequestAdd").addEventListener("click", requestAddCurrentSearch);
 
     document.getElementById("btnClearFlags").addEventListener("click", () => {
       state.flagged = {};
