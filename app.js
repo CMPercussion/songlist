@@ -302,22 +302,23 @@
   function getExternalUrlsForQuery(query) {
     const q = query.trim();
     return {
-      bethel: `https://www.google.com/search?q=${encodeURIComponent(`site:catalog.bethelmusic.com "${q}"`)}`,
+      bethel: `https://catalog.bethelmusic.com/`,
       ccli: `https://songselect.ccli.com/search/results?Search=${encodeURIComponent(q)}`,
       praise: `https://www.praisecharts.com/songs/search?q=${encodeURIComponent(q)}`,
-      lyrics: `https://www.google.com/search?q=${encodeURIComponent(`"${q}" worship chorus lyrics`)}`
+      lyrics: `https://genius.com/search?q=${encodeURIComponent(q)}`
     };
   }
 
   function getSongLookupUrls(song) {
     const cleanArtist = (song.artist || "").split("(")[0].split("OR")[0].trim();
-    const lyricsQuery = `"${song.title}" ${cleanArtist} chorus lyrics`.trim();
+    const geniusQuery = `${song.title} ${cleanArtist}`.trim();
     return {
-      lyrics: `https://www.google.com/search?q=${encodeURIComponent(lyricsQuery)}`,
+      lyrics: song.lyricsUrl || `https://genius.com/search?q=${encodeURIComponent(geniusQuery)}`,
+      isDirectLyrics: Boolean(song.lyricsUrl),
       ccli: song.ccli
         ? `https://songselect.ccli.com/Songs/${encodeURIComponent(song.ccli)}`
         : `https://songselect.ccli.com/search/results?Search=${encodeURIComponent(song.title)}`,
-      bethel: `https://www.google.com/search?q=${encodeURIComponent(`site:catalog.bethelmusic.com "${song.title}"`)}`
+      bethel: `https://catalog.bethelmusic.com/`
     };
   }
 
@@ -340,7 +341,7 @@
           <p>${escapeHtml(song.notes || "—")}</p>
           ${song.ccli ? `<p style="margin-top:6px"><strong>CCLI #:</strong> <code>${escapeHtml(song.ccli)}</code></p>` : ""}
           <div class="lyrics-links-row">
-            <a class="btn btn-sm btn-secondary" href="${urls.lyrics}" target="_blank" rel="noopener noreferrer">View Chorus Lyrics</a>
+            <a class="btn btn-sm btn-secondary" href="${urls.lyrics}" target="_blank" rel="noopener noreferrer">${urls.isDirectLyrics ? "View Official Lyrics" : "Search Lyrics (Genius)"}</a>
             <a class="btn btn-sm btn-secondary" href="${urls.ccli}" target="_blank" rel="noopener noreferrer">${song.ccli ? `CCLI #${escapeHtml(song.ccli)}` : "CCLI SongSelect"}</a>
             ${song.category === "confirmed" ? `<a class="btn btn-sm btn-secondary" href="${urls.bethel}" target="_blank" rel="noopener noreferrer">Bethel Catalog</a>` : ""}
           </div>
