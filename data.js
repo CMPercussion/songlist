@@ -7,6 +7,7 @@ window.AUDIT_SONGS = [
   // =========================================================================
   {
     id: "find-me",
+    lyricsUrl: "https://bethelmusic.com/resources/beautiful-surrender/find-me",
     title: "Find Me",
     artist: "Jonathan David & Melissa Helser (Bethel Music)",
     ccli: "7069633",
@@ -24,6 +25,7 @@ window.AUDIT_SONGS = [
   },
   {
     id: "it-is-well",
+    lyricsUrl: "https://bethelmusic.com/resources/you-make-me-brave-live/it-is-well",
     title: "It Is Well",
     artist: "Kristene DiMarco (Bethel Music)",
     ccli: "7021972",
@@ -41,6 +43,7 @@ window.AUDIT_SONGS = [
   },
   {
     id: "the-lord-is-my-light",
+    lyricsUrl: "https://www.cagelessbirds.com/the-lord-is-my-light",
     title: "The Lord Is My Light",
     artist: "Joel Case / Cageless Birds (Bethel Music)",
     ccli: "7040128",
@@ -58,6 +61,7 @@ window.AUDIT_SONGS = [
   },
   {
     id: "forever",
+    lyricsUrl: "https://bethelmusic.com/resources/you-make-me-brave-live/forever",
     title: "Forever (We Sing Hallelujah)",
     artist: "Kari Jobe / Bethel Music",
     ccli: "7001228",
@@ -75,6 +79,7 @@ window.AUDIT_SONGS = [
   },
   {
     id: "lean-back",
+    lyricsUrl: "https://www.elyrics.net/read/c/capital-city-music-lyrics/lean-back-(feat.-dion-davis)-lyrics.html",
     title: "Lean Back",
     artist: "Capital City Music",
     ccli: "7104907",
@@ -92,6 +97,7 @@ window.AUDIT_SONGS = [
   },
   {
     id: "aint-no-grave",
+    lyricsUrl: "https://bethelmusic.com/resources/victory/aint-no-grave",
     title: "Ain't No Grave",
     artist: "Bethel Music & Molly Skaggs",
     ccli: "7119314",
@@ -109,6 +115,7 @@ window.AUDIT_SONGS = [
   },
   {
     id: "gratitude",
+    lyricsUrl: "https://bethelmusic.com/resources/house-of-miracles/gratitude",
     title: "Gratitude",
     artist: "Brandon Lake",
     ccli: "7158417",
@@ -126,6 +133,7 @@ window.AUDIT_SONGS = [
   },
   {
     id: "i-believe",
+    lyricsUrl: "https://bethelmusic.com/resources/homecoming-live/i-believe",
     title: "I Believe",
     artist: "Bethel Music (Jonathan David & Melissa Helser)",
     ccli: "7176941",
@@ -143,6 +151,7 @@ window.AUDIT_SONGS = [
   },
   {
     id: "holy-forever",
+    lyricsUrl: "https://bethelmusic.com/resources/come-up-here/holy-forever",
     title: "Holy Forever",
     artist: "Chris Tomlin / Bethel Music",
     ccli: "7201044",
@@ -160,6 +169,7 @@ window.AUDIT_SONGS = [
   },
   {
     id: "the-blood",
+    lyricsUrl: "https://bethelmusic.com/resources/the-blood/the-blood",
     title: "The Blood",
     artist: "Bethel Music (feat. Mitch Wong / David Funk)",
     ccli: "7204970",
@@ -177,6 +187,7 @@ window.AUDIT_SONGS = [
   },
   {
     id: "goodness-of-god",
+    lyricsUrl: "https://bethelmusic.com/resources/victory/goodness-of-god",
     title: "Goodness of God",
     artist: "Bethel Music & Jenn Johnson (also CeCe Winans)",
     ccli: "7117726",
@@ -194,6 +205,7 @@ window.AUDIT_SONGS = [
   },
   {
     id: "evidence",
+    lyricsUrl: "https://bethelmusic.com/resources/evidence/evidence",
     title: "Evidence",
     artist: "Josh Baldwin (Bethel Music)",
     ccli: "7147432",
@@ -211,6 +223,7 @@ window.AUDIT_SONGS = [
   },
   {
     id: "there-is-freedom",
+    lyricsUrl: "https://bethelmusic.com/resources/there-is-freedom-radio-single/there-is-freedom",
     title: "There Is Freedom",
     artist: "Josh Baldwin (Bethel Music)",
     ccli: "7192043",
@@ -228,6 +241,7 @@ window.AUDIT_SONGS = [
   },
   {
     id: "this-is-amazing-grace",
+    lyricsUrl: "https://bethelmusic.com/resources/discover-bethel-music/this-is-amazing-grace",
     title: "This Is Amazing Grace",
     artist: "Phil Wickham / Bethel Music",
     ccli: "6333821",
@@ -245,6 +259,7 @@ window.AUDIT_SONGS = [
   },
   {
     id: "made-for-more",
+    lyricsUrl: "https://bethelmusic.com/resources/made-for-more/made-for-more",
     title: "Made for More",
     artist: "Josh Baldwin (Bethel Music)",
     ccli: "7207758",
@@ -262,6 +277,7 @@ window.AUDIT_SONGS = [
   },
   {
     id: "reason-to-praise",
+    lyricsUrl: "https://bethelmusic.com/resources/homecoming-live/reason-to-praise",
     title: "Reason to Praise",
     artist: "Bethel Music & Cory Asbury",
     ccli: "7183295",
@@ -279,6 +295,7 @@ window.AUDIT_SONGS = [
   },
   {
     id: "honey-in-the-rock",
+    lyricsUrl: "https://www.worshiptogether.com/songs/honey-in-the-rock-brooke-ligertwood-brandon-lake/",
     title: "Honey in the Rock",
     artist: "Brooke Ligertwood (feat. Brandon Lake)",
     ccli: "7191257",
@@ -296,6 +313,7 @@ window.AUDIT_SONGS = [
   },
   {
     id: "build-my-life",
+    lyricsUrl: "https://bethelmusic.com/resources/peace-vol-ii/build-my-life",
     title: "Build My Life",
     artist: "Housefires / Pat Barrett",
     ccli: "7070345",
@@ -313,6 +331,7 @@ window.AUDIT_SONGS = [
   },
   {
     id: "rattle",
+    lyricsUrl: "https://bethelmusic.com/resources/house-of-miracles/rattle",
     title: "Rattle!",
     artist: "Elevation Worship (feat. Brandon Lake)",
     ccli: "7149088",
@@ -330,6 +349,7 @@ window.AUDIT_SONGS = [
   },
   {
     id: "i-thank-god",
+    lyricsUrl: "https://www.letras.com/maverick-city-music/i-thank-god/",
     title: "I Thank God",
     artist: "Maverick City Music & UPPERROOM",
     ccli: "7169680",
@@ -347,6 +367,7 @@ window.AUDIT_SONGS = [
   },
   {
     id: "same-god",
+    lyricsUrl: "https://www.elevationworship.com/music/same-god",
     title: "Same God",
     artist: "Elevation Worship",
     ccli: "7183537",
@@ -364,6 +385,7 @@ window.AUDIT_SONGS = [
   },
   {
     id: "the-lion-and-the-lamb",
+    lyricsUrl: "https://bethelmusic.com/resources/have-it-all-live/lion-and-the-lamb",
     title: "The Lion and the Lamb",
     artist: "Bethel Music & Leeland",
     ccli: "7038281",
@@ -381,6 +403,7 @@ window.AUDIT_SONGS = [
   },
   {
     id: "there-is-a-king",
+    lyricsUrl: "https://www.elevationworship.com/music/there-is-a-king",
     title: "There Is A King",
     artist: "Elevation Worship",
     ccli: "7138218",
@@ -398,6 +421,7 @@ window.AUDIT_SONGS = [
   },
   {
     id: "only-here-to-worship",
+    lyricsUrl: "https://www.worshiptogether.com/songs/only-here-to-worship-brett-younker-josh-baldwin/",
     title: "Only Here To Worship",
     artist: "Passion (Brett Younker & Josh Baldwin)",
     ccli: "7258686",
