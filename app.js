@@ -14,7 +14,8 @@
     minPct: 0,
     includeHeritage: false,
     includeUnlisted: true,
-    view: "table",
+    view: window.matchMedia && window.matchMedia("(max-width: 768px)").matches ? "cards" : "table",
+    userPickedView: false,
     expandedIds: new Set(),
     // flagged: { [songId]: "suggest_non_bethel" | "suggest_bethel" }
     flagged: loadFlagged()
@@ -753,10 +754,23 @@
     document.querySelectorAll(".view-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         state.view = btn.dataset.view;
-        document.querySelectorAll(".view-btn").forEach((b) => b.classList.toggle("active", b === btn));
+        state.userPickedView = true;
+        syncViewToggleUI();
         renderResults();
       });
     });
+
+    if (window.matchMedia) {
+      const mobileMq = window.matchMedia("(max-width: 768px)");
+      const handleMediaChange = (e) => {
+        if (state.userPickedView) return;
+        state.view = e.matches ? "cards" : "table";
+        syncViewToggleUI();
+        renderResults();
+      };
+      if (mobileMq.addEventListener) mobileMq.addEventListener("change", handleMediaChange);
+      else if (mobileMq.addListener) mobileMq.addListener(handleMediaChange);
+    }
 
     // Flag checkbox toggle
     document.getElementById("mainContent").addEventListener("change", (e) => {
@@ -859,7 +873,14 @@
     });
   }
 
+  function syncViewToggleUI() {
+    document.querySelectorAll(".view-btn").forEach((b) => {
+      b.classList.toggle("active", b.dataset.view === state.view);
+    });
+  }
+
   initTheme();
+  syncViewToggleUI();
   initEvents();
   renderAll();
 })();
