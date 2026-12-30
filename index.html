@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Worship Song Publishing &amp; Royalty Lookup</title>
+  <meta name="description" content="Searchable worship song publishing and royalty split lookup against Bethel Music Publishing and Bethel Worship Publishing." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="top-header">
+      <div class="header-left">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 18V5l12-2v13"></path>
+            <circle cx="6" cy="18" r="3"></circle>
+            <circle cx="18" cy="16" r="3"></circle>
+          </svg>
+        </div>
+        <div>
+          <h1>Worship Song Publishing &amp; Royalty Lookup</h1>
+          <p class="subtitle">Search 214 worship songs for Bethel Music Publishing &amp; Bethel Worship Publishing credits and royalty splits</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="btnSendEdits" class="btn btn-primary" title="Review and email your suggested edits">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+          Send Suggested Edits <span class="btn-badge" id="headerEditBadge" style="display:none">0</span>
+        </button>
+        <button id="btnExportCsv" class="btn btn-secondary" title="Download currently filtered songs as CSV">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+          Export CSV
+        </button>
+        <button id="btnTheme" class="btn btn-icon" aria-label="Toggle dark mode" title="Toggle light / dark mode">
+          <svg id="iconSun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+          <svg id="iconMoon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- KPI Summary Strip -->
+    <section class="kpi-grid" aria-label="Catalog summary metrics">
+      <button class="kpi-card" data-quick-status="all">
+        <span class="kpi-label">Total Worship Songs</span>
+        <span class="kpi-value" id="kpiTotal">214</span>
+        <span class="kpi-meta">Cross-checked via Bethel catalog &amp; CCLI</span>
+      </button>
+      <button class="kpi-card kpi-confirmed" data-quick-status="confirmed">
+        <span class="kpi-label">Bethel Publishing</span>
+        <span class="kpi-value" id="kpiConfirmed">24</span>
+        <span class="kpi-meta">Bethel Music Pub &amp; Bethel Worship Pub</span>
+      </button>
+      <button class="kpi-card kpi-clear" data-quick-status="non_bethel">
+        <span class="kpi-label">Non-Bethel (0%)</span>
+        <span class="kpi-value" id="kpiClear">190</span>
+        <span class="kpi-meta">Verified 0% Bethel publishing</span>
+      </button>
+      <button class="kpi-card kpi-edits" id="kpiEditsCard">
+        <span class="kpi-label">Your Suggested Edits</span>
+        <span class="kpi-value" id="kpiEdits">0</span>
+        <span class="kpi-meta" id="kpiEditsMeta">Check any song to flag an edit</span>
+      </button>
+    </section>
+
+    <!-- Visual Royalty Distribution & Legend -->
+    <section class="overview-panel">
+      <div class="overview-header">
+        <div>
+          <h2>Royalty Share Distribution <span class="muted-inline">(Bethel-Published Songs)</span></h2>
+        </div>
+        <div class="legend">
+          <span class="legend-item"><i class="swatch swatch-bmp"></i>Bethel Music Pub (ASCAP)</span>
+          <span class="legend-item"><i class="swatch swatch-bwp"></i>Bethel Worship Pub (BMI)</span>
+          <span class="legend-item"><i class="swatch swatch-heritage"></i>Heritage Worship (Admin.)</span>
+          <span class="legend-item"><i class="swatch swatch-other"></i>Other Publishers</span>
+        </div>
+      </div>
+      <div class="dist-grid dist-grid-5" id="distBars"></div>
+    </section>
+
+    <!-- Filter & Controls Bar -->
+    <section class="controls-card" aria-label="Filter and search songs">
+      <div class="controls-row controls-row-top">
+        <div class="search-wrap">
+          <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          <input id="searchInput" type="search" placeholder="Search song title, artist, writer, publisher, or CCLI #..." autocomplete="off" />
+        </div>
+
+        <div class="select-group">
+          <label for="entityFilter">Publisher Entity</label>
+          <select id="entityFilter">
+            <option value="all">All Entities</option>
+            <option value="direct_bethel">Any Bethel Publishing (BMP / BWP)</option>
+            <option value="bwp_only">Bethel Worship Publishing (BMI)</option>
+            <option value="bmp_only">Bethel Music Publishing (ASCAP)</option>
+            <option value="heritage_admin">Includes Heritage Worship (Admin.)</option>
+          </select>
+        </div>
+
+        <div class="select-group">
+          <label for="tagFilter">Special Category</label>
+          <select id="tagFilter">
+            <option value="all">All Songs</option>
+            <option value="brandon_lake_bethel">Brandon Lake (Bethel Era 2019–22)</option>
+            <option value="brandon_lake_post">Brandon Lake (Post-Bethel 0%)</option>
+            <option value="bethel_cover">Famous Bethel Covers (0% Pub)</option>
+            <option value="jesus_culture">Jesus Culture Music (0% Pub)</option>
+            <option value="former_bethel_writer">Former Bethel Writers (0% Pub)</option>
+            <option value="admin_or_transition">Admin-Only / 2023 Transitioned (0% Direct)</option>
+            <option value="user_flagged">Flagged by Me for Edit</option>
+          </select>
+        </div>
+
+        <div class="select-group">
+          <label for="sortSelect">Sort By</label>
+          <select id="sortSelect">
+            <option value="direct_desc">Direct Bethel % (High &rarr; Low)</option>
+            <option value="combined_desc">Combined Bethel + Heritage % (High &rarr; Low)</option>
+            <option value="bwp_desc">Bethel Worship Pub % (High &rarr; Low)</option>
+            <option value="title_asc">Song Title (A &rarr; Z)</option>
+            <option value="artist_asc">Artist (A &rarr; Z)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="controls-row controls-row-bottom">
+        <div class="pill-group" role="tablist" aria-label="Status filter">
+          <button class="pill active" data-status="all">All Songs <span class="pill-count" id="cntAll">214</span></button>
+          <button class="pill" data-status="confirmed">Bethel Publishing <span class="pill-count" id="cntConfirmed">24</span></button>
+          <button class="pill" data-status="non_bethel">Non-Bethel <span class="pill-count" id="cntClear">190</span></button>
+          <button class="pill" data-status="flagged">My Suggested Edits <span class="pill-count" id="cntFlagged">0</span></button>
+        </div>
+
+        <div class="slider-wrap">
+          <div class="slider-head">
+            <label for="minPctSlider">Min Bethel Royalty %: <strong id="minPctVal">0%</strong></label>
+            <label class="checkbox-inline" title="Include Heritage Worship (Bethel-administered) share in the minimum percentage threshold">
+              <input type="checkbox" id="chkIncludeHeritage" />
+              <span>Include Heritage Admin</span>
+            </label>
+            <label class="checkbox-inline" title="Keep Bethel matches whose exact percentage is not publicly listed when slider > 0%">
+              <input type="checkbox" id="chkIncludeUnlisted" checked />
+              <span>Keep Unlisted %</span>
+            </label>
+          </div>
+          <input id="minPctSlider" type="range" min="0" max="100" step="5" value="0" />
+        </div>
+
+        <button id="btnResetFilters" class="btn btn-ghost">Reset Filters</button>
+      </div>
+    </section>
+
+    <!-- Results Bar -->
+    <div class="results-bar">
+      <div class="results-info" id="resultsInfo">Showing 214 of 214 songs</div>
+      <div class="results-right">
+        <button id="btnClearFlags" class="btn btn-ghost btn-sm" style="display:none">Clear Suggested Edits (<span id="flagCount">0</span>)</button>
+        <div class="view-toggle" role="group" aria-label="View mode">
+          <button class="view-btn active" data-view="table" title="Table view">Table</button>
+          <button class="view-btn" data-view="cards" title="Card view">Cards</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Data Region -->
+    <main id="mainContent">
+      <!-- Table View -->
+      <div id="tableWrap" class="table-wrap">
+        <table class="song-table">
+          <thead>
+            <tr>
+              <th style="width: 8%; text-align: center" title="Check a song to suggest flipping its status (Bethel ↔ Non-Bethel), then click Send Suggested Edits">Flag Edit</th>
+              <th style="width: 24%">Song &amp; Artist</th>
+              <th style="width: 13%">Status</th>
+              <th style="width: 22%">Royalty Split Breakdown</th>
+              <th style="width: 9%" class="num">BMP (ASCAP)</th>
+              <th style="width: 9%" class="num">BWP (BMI)</th>
+              <th style="width: 9%" class="num">Direct Total</th>
+              <th style="width: 6%">Info</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+
+      <!-- Cards View -->
+      <div id="cardsWrap" class="cards-grid" style="display:none"></div>
+
+      <!-- Empty State -->
+      <div id="emptyState" class="empty-state" style="display:none">
+        <p>No songs match your current filters.</p>
+        <button class="btn btn-secondary" id="btnEmptyReset">Reset all filters</button>
+      </div>
+    </main>
+
+    <!-- Footer Note -->
+    <footer class="app-footer">
+      <p>
+        Royalty split percentages are sourced from Bethel Music's official catalog (<code>catalog.bethelmusic.com</code>) and CCLI/SongSelect publishing records.
+        Spot an error or want to suggest a change? Check any song above and click <strong>Send Suggested Edits</strong>.
+      </p>
+    </footer>
+  </div>
+
+  <!-- Send Suggested Edits Modal -->
+  <div id="editsModal" class="modal-backdrop" style="display:none" role="dialog" aria-modal="true" aria-labelledby="editsModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <h3 id="editsModalTitle">Send Suggested Edits</h3>
+          <p class="modal-sub">Review the songs you checked below, add an optional note or new song suggestion, and send via email.</p>
+        </div>
+        <button class="btn btn-icon" id="btnCloseModal" aria-label="Close modal">&times;</button>
+      </div>
+
+      <div class="modal-form-grid">
+        <div class="form-field">
+          <label for="senderName">Your Name (optional)</label>
+          <input id="senderName" type="text" placeholder="e.g., Sarah (Worship Team)" />
+        </div>
+        <div class="form-field">
+          <label for="senderNote">Additional Notes / New Songs to Add (optional)</label>
+          <textarea id="senderNote" rows="2" placeholder="Explain why a song should change, or suggest a song not yet on the list..."></textarea>
+        </div>
+      </div>
+
+      <div>
+        <div class="preview-label">Email Preview <span id="editsSummaryCount" class="muted-inline"></span></div>
+        <pre class="code-box"><code id="emailPreview"></code></pre>
+      </div>
+
+      <div class="modal-foot">
+        <button id="btnModalClear" class="btn btn-ghost btn-sm" style="display:none">Clear Checked Songs</button>
+        <div class="modal-foot-btns">
+          <button id="btnCopySummary" class="btn btn-secondary">Copy Summary</button>
+          <a id="btnOpenGmail" class="btn btn-secondary" href="#" target="_blank" rel="noopener noreferrer">Open in Gmail</a>
+          <a id="btnOpenMailto" class="btn btn-primary" href="#">Open Email App</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
