@@ -166,6 +166,21 @@
 
     <!-- Main Data Region -->
     <main id="mainContent">
+      <!-- External Lookup Banner (appears when searching) -->
+      <div id="externalLookupBar" class="external-lookup-bar" style="display:none">
+        <div class="external-lookup-text">
+          <strong>Don't see "<span id="extQueryText"></span>" in this list?</strong>
+          <span>Check Bethel's official catalog &amp; CCLI directly, or request to add it:</span>
+        </div>
+        <div class="external-lookup-actions">
+          <a id="extBethelLink" class="btn btn-sm btn-secondary" href="#" target="_blank" rel="noopener noreferrer">Bethel Catalog</a>
+          <a id="extCcliLink" class="btn btn-sm btn-secondary" href="#" target="_blank" rel="noopener noreferrer">CCLI SongSelect</a>
+          <a id="extPraiseLink" class="btn btn-sm btn-secondary" href="#" target="_blank" rel="noopener noreferrer">PraiseCharts</a>
+          <a id="extLyricsLink" class="btn btn-sm btn-secondary" href="#" target="_blank" rel="noopener noreferrer">Search Lyrics</a>
+          <button id="btnRequestAddSong" class="btn btn-sm btn-primary">Request to Add</button>
+        </div>
+      </div>
+
       <!-- Table View -->
       <div id="tableWrap" class="table-wrap">
         <table class="song-table">
@@ -174,11 +189,11 @@
               <th style="width: 8%; text-align: center" title="Check a song to suggest flipping its status (Bethel ↔ Non-Bethel), then click Send Suggested Edits">Flag Edit</th>
               <th style="width: 24%">Song &amp; Artist</th>
               <th style="width: 13%">Status</th>
-              <th style="width: 22%">Royalty Split Breakdown</th>
-              <th style="width: 9%" class="num">BMP (ASCAP)</th>
-              <th style="width: 9%" class="num">BWP (BMI)</th>
-              <th style="width: 9%" class="num">Direct Total</th>
-              <th style="width: 6%">Info</th>
+              <th style="width: 20%">Royalty Split Breakdown</th>
+              <th style="width: 8%" class="num">BMP (ASCAP)</th>
+              <th style="width: 8%" class="num">BWP (BMI)</th>
+              <th style="width: 8%" class="num">Direct Total</th>
+              <th style="width: 11%">Actions</th>
             </tr>
           </thead>
           <tbody id="tableBody"></tbody>
@@ -190,16 +205,28 @@
 
       <!-- Empty State -->
       <div id="emptyState" class="empty-state" style="display:none">
-        <p>No songs match your current filters.</p>
-        <button class="btn btn-secondary" id="btnEmptyReset">Reset all filters</button>
+        <p id="emptyStateMsg">No songs match your current filters.</p>
+        <div id="emptyExternalActions" class="empty-external-actions" style="display:none">
+          <p class="muted-inline" style="margin:0 0 10px">Look up "<strong id="emptyQueryText"></strong>" directly in external publishing catalogs:</p>
+          <div class="external-lookup-actions" style="justify-content:center">
+            <a id="emptyBethelLink" class="btn btn-secondary" href="#" target="_blank" rel="noopener noreferrer">Search Bethel Catalog</a>
+            <a id="emptyCcliLink" class="btn btn-secondary" href="#" target="_blank" rel="noopener noreferrer">Search CCLI SongSelect</a>
+            <a id="emptyPraiseLink" class="btn btn-secondary" href="#" target="_blank" rel="noopener noreferrer">Search PraiseCharts</a>
+            <button id="btnEmptyRequestAdd" class="btn btn-primary">Request to Add This Song</button>
+          </div>
+        </div>
+        <div style="margin-top:14px">
+          <button class="btn btn-ghost" id="btnEmptyReset">Reset all filters</button>
+        </div>
       </div>
     </main>
 
     <!-- Footer Note -->
     <footer class="app-footer">
       <p>
-        Royalty split percentages are sourced from Bethel Music's official catalog (<code>catalog.bethelmusic.com</code>) and CCLI/SongSelect publishing records.
-        Spot an error or want to suggest a change? Check any song above and click <strong>Send Suggested Edits</strong>.
+        Royalty split percentages are sourced from Bethel Music's official catalog (<a href="https://catalog.bethelmusic.com/" target="_blank" rel="noopener noreferrer">catalog.bethelmusic.com</a>) and CCLI/SongSelect publishing records.
+        To respect music copyright, lyrics open via authorized external lookup links rather than being republished here.
+        Spot an error or want to suggest a song? Check any row above and click <strong>Send Suggested Edits</strong>.
       </p>
     </footer>
   </div>
